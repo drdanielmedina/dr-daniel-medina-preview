@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://dr-daniel-medina-preview.xredfox.chatgpt.site/sitemap.xml
+Sitemap: https://manumanuel-max.github.io/dr-daniel-medina-preview/sitemap.xml
