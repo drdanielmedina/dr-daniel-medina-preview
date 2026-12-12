@@ -52,7 +52,8 @@ function applyLanguage(){
 }
 button?.addEventListener('click',()=>{language=language==='es'?'en':'es';localStorage.setItem('dm-lang',language);applyLanguage()});
 applyLanguage();
-window.addEventListener('pageshow',()=>{
+window.addEventListener('pageshow',event=>{
+  if(!event.persisted)return;
   language=localStorage.getItem('dm-lang')||'es';
   applyLanguage();
 });
