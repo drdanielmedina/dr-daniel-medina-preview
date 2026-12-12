@@ -19,12 +19,13 @@ const reviews=(payload.reviews||[]).map(review=>({
   id:review.reviewId,
   author:review.reviewer?.displayName||'Paciente de Google',
   profilePhotoUrl:review.reviewer?.profilePhotoUrl||null,
-  rating:ratingValue[review.starRating]||5,
+  rating:ratingValue[review.starRating],
   relativeTime:'Google Reviews',
   createTime:review.createTime,
   updateTime:review.updateTime,
   text:review.comment||''
-})).filter(review=>review.text);
+})).filter(review=>review.text && review.rating);
+if(!reviews.length)throw new Error('No usable reviews returned. Keeping the current reviews.');
 const file=new URL('../dist/data/reviews.json',import.meta.url);
 const current=JSON.parse(await readFile(file,'utf8'));
 current.updatedAt=new Date().toISOString();

@@ -12,7 +12,24 @@ const accessibilityLabels = {
 };
 const labelled = [...document.querySelectorAll('[aria-label]')].map(el=>[el,el.ariaLabel]);
 const whatsappLinks = [...document.querySelectorAll('a[href^="https://wa.me/"][href*="text="]')].map(el=>[el,el.href]);
+const altLabels={
+  'Dr. Daniel Medina, Cirugía Plástica':'Dr. Daniel Medina, Plastic Surgery',
+  'Dr. Daniel Medina durante un procedimiento':'Dr. Daniel Medina during a procedure',
+  'Dr. Daniel Medina en quirófano':'Dr. Daniel Medina in the operating room'
+};
+const photos=[...document.images].filter(img=>altLabels[img.alt]).map(img=>[img,img.alt]);
+const spanishTitle=document.title;
 function applyLanguage(){
+  for(const [img,alt] of photos)img.alt=language==='es'?alt:altLabels[alt];
+  if(button)button.ariaLabel=language==='es'?'Cambiar idioma':'Change language';
+  document.title=language==='es'?spanishTitle:document.querySelector('#doctor')?
+    'Dr. Daniel Medina | Plastic Surgery in Bogotá':'Other procedures | Dr. Daniel Medina';
+  document.querySelectorAll('.footer-map iframe').forEach(frame=>{
+    frame.title=language==='es'?'Ubicación de Daniel Medina - Cirugía Plástica':'Daniel Medina – Plastic Surgery location';
+  });
+  document.querySelectorAll('[data-review-dot]').forEach((dot,i)=>{
+    dot.ariaLabel=(language==='es'?'Ir a la reseña ':'Go to review ')+(i+1);
+  });
   for(const [el,label] of labelled){
     if(accessibilityLabels[label])el.ariaLabel=language==='en'?accessibilityLabels[label]:label;
   }
@@ -185,7 +202,7 @@ function updateReviewLabel(button){
 
 // Keep long reviews compact while preserving their complete original text.
 document.querySelectorAll('.review-slide>p').forEach(text=>{
-  if(text.textContent.trim().length<260)return;
+  if(Math.max(text.textContent.trim().length,text.dataset.es?.length||0,text.dataset.en?.length||0)<190)return;
   text.classList.add('review-collapsible');
   const more=document.createElement('button');
   more.type='button';
@@ -274,7 +291,7 @@ const reviewSlides=[...document.querySelectorAll('.review-slide')];
 const reviewDots=document.querySelector('.review-dots');
 let reviewIndex=0,reviewTimer;
 if(reviewDots){
-  reviewDots.innerHTML=reviewSlides.map((_,index)=>`<button type="button" aria-label="Ir a la reseña ${index+1}" data-review-dot="${index}"></button>`).join('');
+  reviewDots.innerHTML=reviewSlides.map((_,index)=>`<button type="button" aria-label="${language==="es"?"Ir a la reseña":"Go to review"} ${index+1}" data-review-dot="${index}"></button>`).join('');
 }
 function setReviewState(index,scroll=true){
   if(!reviewSlides.length)return;

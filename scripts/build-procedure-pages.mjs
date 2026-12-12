@@ -356,7 +356,7 @@ ${questions?`<section class="pp-section pp-faq" id="faq"><div class="pp-heading"
 <footer class="pp-footer-main"><a href="index.html"><img src="assets/logo-medina.svg" alt="Dr. Daniel Medina"></a><div><p>Torre Platino · Carrera 19 # 95-31 · Consultorio 606 · Bogotá</p><a class="map-card footer-map" target="_blank" rel="noopener" href="https://www.google.com/maps/place/Daniel+Medina+-+Cirug%C3%ADa+Pl%C3%A1stica/@4.712019,-74.0346243,17z/data=!3m1!4b1!4m6!3m5!1s0x8e3f854c8ba809a9:0x9268678978ee21bb!8m2!3d4.712019!4d-74.032044!16s%2Fg%2F11nqy4nzf3?entry=ttu" aria-label="Abrir Daniel Medina - Cirugía Plástica en Google Maps"><iframe title="Ubicación de Daniel Medina - Cirugía Plástica" src="https://www.google.com/maps?q=4.712019,-74.032044&amp;z=17&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" tabindex="-1"></iframe></a><div class="site-footer-links"><a href="mailto:dmnplasticsurgery@gmail.com">dmnplasticsurgery@gmail.com</a><a target="_blank" rel="noopener" href="https://www.instagram.com/dr.danielmedinan/">Instagram</a><a target="_blank" rel="noopener" href="https://g.page/r/Cbsh7niJZ2iSEBM/review">Google</a></div></div><p>Registro médico 1018470985<br>© 2026</p></footer>
 <a class="whatsapp" href="https://wa.me/573171398481" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">WhatsApp</a>
 <dialog class="pp-lightbox" aria-label="Imagen ampliada"><button class="pp-lightbox-close" type="button" aria-label="Cerrar imagen">×</button><img src="" alt=""></dialog>
-<script src="assets/procedure-en.js?v=20261212-2"></script>
+<script src="assets/procedure-en.js?v=20261212-3"></script>
 <script src="assets/procedure-page.js?v=20261212-1"></script>
 </body></html>`;
 }
