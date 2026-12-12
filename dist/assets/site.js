@@ -282,10 +282,6 @@ document.querySelectorAll('.procedure-links li').forEach((item,index)=>{
   item.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openProcedure(slug)}});
 });
 
-document.querySelectorAll('[data-gallery-index]').forEach(trigger=>{
-  trigger.addEventListener('click',()=>location.assign('trayectoria.html#'+trigger.dataset.galleryIndex));
-});
-
 // Reviews use a true horizontal carousel: arrows, autoplay and touch scrolling.
 const reviewTrack=document.querySelector('.review-track');
 const reviewSlides=[...document.querySelectorAll('.review-slide')];
