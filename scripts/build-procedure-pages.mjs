@@ -361,7 +361,7 @@ function page(config){
 <meta property="og:url" content="${canonical}"><meta property="og:image" content="${base}assets/doctor-surgery.jpg">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${escape(seoTitle)} | Dr. Daniel Medina"><meta name="twitter:description" content="${escape(config.description)}"><meta name="twitter:image" content="${base}assets/doctor-surgery.jpg">
 <script type="application/ld+json">${JSON.stringify(schema)}</script>
-<link rel="stylesheet" href="assets/styles.css?v=20261207-1"><link rel="stylesheet" href="assets/final-pass.css?v=20261209-2"><link rel="stylesheet" href="assets/procedure-page.css?v=20261212-5">
+<link rel="stylesheet" href="assets/styles.css?v=20261207-1"><link rel="stylesheet" href="assets/final-pass.css?v=20261209-2"><link rel="stylesheet" href="assets/procedure-page.css?v=20261213-2">
 </head>
 <body class="procedure-page procedure-${config.className||config.key}${pilot?' procedure-pilot':''}">
 <header class="site-header pp-header"><a class="brand" href="index.html"><img src="assets/logo-medina.svg" alt="Dr. Daniel Medina, Cirugía Plástica"></a><nav aria-label="Navegación del procedimiento"><a href="#procedimiento">Procedimiento</a>${recovery?'<a href="#recuperacion">Recuperación</a>':''}${config.gallery.length?'<a href="#resultados">Resultados</a>':''}${questions?'<a href="#faq">Preguntas</a>':''}</nav><div class="pp-tools"><button type="button" class="pp-lang notranslate" translate="no" aria-label="English">EN</button><a class="button button-small" href="https://wa.me/573171398481" target="_blank" rel="noopener">Agenda tu valoración</a></div></header>
@@ -381,7 +381,7 @@ ${questions?`<section class="pp-section pp-faq" id="faq"><div class="pp-heading"
 <a class="whatsapp" href="https://wa.me/573171398481" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">WhatsApp</a>
 <dialog class="pp-lightbox" aria-label="Imagen ampliada"><button class="pp-lightbox-close" type="button" aria-label="Cerrar imagen">×</button><img src="" alt=""></dialog>
 <script src="assets/procedure-en.js?v=20261212-3"></script>
-<script src="assets/procedure-page.js?v=20261212-1"></script>
+<script src="assets/procedure-page.js?v=20261213-2"></script>
 <script src="assets/heading-motion.js"></script>
 </body></html>`;
 }
