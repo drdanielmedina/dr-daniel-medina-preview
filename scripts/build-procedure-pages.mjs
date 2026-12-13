@@ -15,7 +15,8 @@ const configs=[
     eyebrow:'LIPOSUCCIÓN HD · CONTORNO CORPORAL · BOGOTÁ',
     title:'Liposucción de alta definición en Bogotá',
     accent:'Definición que parte de tu anatomía.',
-    description:'Liposucción de alta definición con planeación individualizada, seguridad y acompañamiento médico en Bogotá.',
+    seoTitle:'Lipo en Bogotá · Liposucción HD',
+    description:'¿Estás considerando una lipo en Bogotá? Conoce la liposucción de alta definición con el Dr. Daniel Medina, sus riesgos, la recuperación y los resultados.',
     intro:'Esculpimos el contorno para revelar la definición natural de tu musculatura.',
     hero:'assets/doctor-surgery.jpg',gallery:['lipo-hd-1','lipo-hd-2']
   },
@@ -337,7 +338,7 @@ function page(config){
   const international=groups.find(group=>/pacientes internacionales/i.test(clean(group.title)));
   const internationalPilot=international&&['lipo','ribs','mom'].includes(config.key)?internationalContent(international):null;
   const canonical=`${base}${config.slug}`;
-  const seoTitle=config.slug==='calidad-textura-piel-bogota'?'Calidad y textura de la piel en Bogotá':config.title;
+  const seoTitle=config.seoTitle ?? (config.slug==='calidad-textura-piel-bogota'?'Calidad y textura de la piel en Bogotá':config.title);
   const secondary=config.className==='secondary';
   const pilot=true;
   const embeddedPairs=embeddedData(groups[0].blocks);
@@ -346,6 +347,11 @@ function page(config){
     {'@type':'MedicalWebPage','@id':`${canonical}#webpage`,url:canonical,name:config.title,description:config.description,inLanguage:'es-CO',about:{'@id':`${base}#doctor`}},
     {'@type':'FAQPage','@id':`${canonical}#faq`,mainEntity:faq}
   ]};
+  if(config.key==='lipo'){
+    const procedure = {'@type':'SurgicalProcedure','@id':canonical+'#procedimiento',name:'Liposucción de alta definición',alternateName:['Lipo HD','Liposucción HD'],url:canonical};
+    schema['@graph'][0].mainEntity={'@id':procedure['@id']};
+    schema['@graph'].push(procedure);
+  }
   return `<!doctype html>
 <html lang="es">
 <head>
