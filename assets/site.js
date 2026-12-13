@@ -258,7 +258,7 @@ const approvedSecondary={
   'Tratamientos para mejorar la calidad y textura de la piel':{es:['El cuidado de la piel comienza por comprender sus necesidades.','La apariencia cutánea puede verse influida por el envejecimiento, la exposición solar, el acné, la hidratación y otras condiciones individuales.'],en:['Skin care begins with understanding its needs.','Skin appearance may be influenced by aging, sun exposure, acne, hydration and other individual conditions.']}
 };
 const secondaryGalleries={
-  'Pexia mamaria con o sin implantes':['pexia-1.jpg','pexia-2.jpg','pexia-3.jpg'],
+  'Pexia mamaria con o sin implantes':['pexia-1.jpg'],
   'Bichectomía':['bichectomia-1.jpg']
 };
 document.querySelectorAll('.procedure-links li').forEach((item,index)=>{
