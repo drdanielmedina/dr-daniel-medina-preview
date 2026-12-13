@@ -259,3 +259,5 @@
 .pp-result-image:hover img:is([src*="/costal-"],[src*="/lipedema-"],[src*="/blefaroplastia-"],[src*="/papada-"]) { transform: none; }
 .pp-result-pair:only-child:has(img:is([src*="/pexia-"],[src*="/blefaroplastia-"])) { grid-column: 1 / -1; width: min(100%, 42rem); justify-self: center; }
 .pp-hero figure img[src$="doctor-surgery-side.jpg"] { object-position: center 30%; }
+.pp-hero figure img[src*="doctor-or-"] { object-position: center 24%; }
+.pp-hero figure img[src*="doctor-portrait-"] { object-position: 53% top; }
