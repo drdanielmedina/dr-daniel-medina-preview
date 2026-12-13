@@ -35,7 +35,7 @@ const configs=[
     accent:'Athletic Mom: un plan diseñado para ti.',
     description:'Mommy makeover Athletic Mom para tratar abdomen y mamas después del embarazo con un plan quirúrgico individualizado.',
     intro:'Recupera tu abdomen firme y la posición de tus mamas después de la maternidad, con una técnica especial pensada para recuperar las características atléticas que tenías antes del embarazo.',
-    hero:'assets/doctor-surgery.jpg',gallery:['mommy-1','mommy-2','mommy-3']
+    hero:'assets/doctor-or-20.jpg',gallery:['mommy-1','mommy-2','mommy-3']
   }
 ];
 
@@ -111,8 +111,32 @@ function approvedCopy(key){
   return {accent:clean(accent),intro,description};
 }
 
+const procedurePhotos = {
+  'abdominoplastia-bogota': 'doctor-or-05.jpg',
+  'aumento-gluteos-bogota': 'doctor-or-13.jpg',
+  'cirugia-lipedema-bogota': 'doctor-or-29.jpg',
+  'mamoplastia-aumento-bogota': 'doctor-or-11.jpg',
+  'pexia-mamaria-bogota': 'doctor-or-06.jpg',
+  'reduccion-mamaria-bogota': 'doctor-or-21.jpg',
+  'explantacion-mamaria-bogota': 'doctor-or-16.jpg',
+  'ginecomastia-bogota': 'doctor-or-22.jpg',
+  'blefaroplastia-bogota': 'doctor-or-33.jpg',
+  'liposuccion-papada-bogota': 'doctor-or-10.jpg',
+  'lifting-facial-bogota': 'doctor-or-07.jpg',
+  'otoplastia-bogota': 'doctor-or-32.jpg',
+  'bichectomia-bogota': 'doctor-or-37.jpg',
+  'toxina-botulinica-bogota': 'doctor-portrait-08.jpg',
+  'acido-hialuronico-bogota': 'doctor-portrait-43.jpg',
+  'bioestimuladores-colageno-bogota': 'doctor-portrait-48.jpg',
+  'plasma-rico-plaquetas-bogota': 'doctor-portrait-08.jpg',
+  'skinboosters-hidratacion-bogota': 'doctor-portrait-43.jpg',
+  'calidad-textura-piel-bogota': 'doctor-portrait-48.jpg',
+};
+
 for(const [key,slug,title,eyebrow,gallery] of secondarySpecs){
-  configs.push({key,slug,title:`${title} en Bogotá`,eyebrow,gallery,hero:['Pexia mamaria con o sin implantes','Blefaroplastia','Liposucción de papada'].includes(key)?'assets/doctor-surgery-side.jpg':'assets/doctor-surgery.jpg',...approvedCopy(key),accent:secondaryAccents[key],className:'secondary'});
+  const hero = 'assets/' + (procedurePhotos[slug] || 'doctor-surgery.jpg');
+  const heroAlt = hero.includes('doctor-portrait') ? 'Dr. Daniel Medina' : 'Dr. Daniel Medina durante un procedimiento';
+  configs.push({key,slug,title:`${title} en Bogotá`,eyebrow,gallery,hero,heroAlt,...approvedCopy(key),accent:secondaryAccents[key],className:'secondary'});
 }
 
 function renderText(text){
@@ -342,7 +366,7 @@ function page(config){
 <body class="procedure-page procedure-${config.className||config.key}${pilot?' procedure-pilot':''}">
 <header class="site-header pp-header"><a class="brand" href="index.html"><img src="assets/logo-medina.svg" alt="Dr. Daniel Medina, Cirugía Plástica"></a><nav aria-label="Navegación del procedimiento"><a href="#procedimiento">Procedimiento</a>${recovery?'<a href="#recuperacion">Recuperación</a>':''}${config.gallery.length?'<a href="#resultados">Resultados</a>':''}${questions?'<a href="#faq">Preguntas</a>':''}</nav><div class="pp-tools"><button type="button" class="pp-lang notranslate" translate="no" aria-label="English">EN</button><a class="button button-small" href="https://wa.me/573171398481" target="_blank" rel="noopener">Agenda tu valoración</a></div></header>
 <main>
-<section class="pp-hero"><span class="pp-shape pp-shape-ring" aria-hidden="true"></span><div class="pp-hero-copy"><p class="eyebrow">${escape(config.eyebrow)}</p><h1>${heroTitle(config)}</h1><p class="pp-accent">${escape(config.accent)}</p><p class="lead">${escape(config.intro)}</p><div class="pp-actions"><a class="button" href="https://wa.me/573171398481" target="_blank" rel="noopener">Agendar una valoración</a><a class="button button-ghost" href="#procedimiento">Conocer el procedimiento</a></div></div><figure><img src="${config.hero}" alt="Dr. Daniel Medina durante un procedimiento"><figcaption>Dr. Daniel Medina · Cirujano plástico</figcaption></figure></section>
+<section class="pp-hero"><span class="pp-shape pp-shape-ring" aria-hidden="true"></span><div class="pp-hero-copy"><p class="eyebrow">${escape(config.eyebrow)}</p><h1>${heroTitle(config)}</h1><p class="pp-accent">${escape(config.accent)}</p><p class="lead">${escape(config.intro)}</p><div class="pp-actions"><a class="button" href="https://wa.me/573171398481" target="_blank" rel="noopener">Agendar una valoración</a><a class="button button-ghost" href="#procedimiento">Conocer el procedimiento</a></div></div><figure><img src="${config.hero}" alt="${config.heroAlt || 'Dr. Daniel Medina durante un procedimiento'}"><figcaption>Dr. Daniel Medina · Cirujano plástico</figcaption></figure></section>
 <section class="pp-trust" aria-label="Credenciales"><div><strong>Formación médica</strong><span>Pontificia Universidad Javeriana</span></div><div><strong>Especialización</strong><span>FUCS · Hospital de San José</span></div><div><strong>Formación complementaria</strong><span>Total Definer Fellowship</span></div></section>
 <section class="pp-section pp-intro" id="procedimiento"><div class="pp-heading"><p class="eyebrow">EL PROCEDIMIENTO</p><h2>${escape(clean(groups[0].title))}</h2>${treatmentAreas(config,groups[0])}</div><div class="pp-prose">${pilot?renderPilotCards(config,groups[0]):`${secondary?`<h3 class="pp-content-title">${escape(config.accent)}</h3>`:''}${renderBlocks(groups[0].blocks,{omit:secondary?[config.title,config.accent,config.intro]:[]})}`}</div></section>
 ${general.slice(1).map((group,index)=>`<section class="pp-section pp-editorial ${index%2?'pp-soft':''}"><div class="pp-heading"><p class="eyebrow">${index?'SEGURIDAD Y CRITERIO':'PLANEACIÓN INDIVIDUAL'}</p><h2>${escape(clean(group.title))}</h2></div><div class="pp-prose">${['lipo','ribs','mom'].includes(config.key)&&/para quién/i.test(clean(group.title))?renderCandidateCards(group.blocks):config.key==='ribs'&&/^Riesgos/i.test(clean(group.title))?renderRiskMatrix(group.blocks):renderBlocks(group.blocks)}</div></section>`).join('')}
