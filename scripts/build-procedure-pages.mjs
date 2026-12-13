@@ -26,7 +26,7 @@ const configs=[
     accent:'La armonía de la cintura comienza con una evaluación de su estructura.',
     description:'Remodelación costal B-Waist con valoración individual, planeación médica y seguimiento en Bogotá.',
     intro:'La remodelación costal busca modificar el contorno de la cintura actuando sobre las costillas inferiores.',
-    hero:'assets/doctor-surgery.jpg',gallery:[]
+    hero:'assets/doctor-surgery-side.jpg',gallery:['costal-1','costal-2','costal-3','costal-4']
   },
   {
     key:'mom',slug:'mommy-makeover-bogota',
@@ -44,12 +44,12 @@ const secondarySpecs=[
   ['Aumento de glúteos','aumento-gluteos-bogota','Aumento de glúteos','CIRUGÍA CORPORAL · BOGOTÁ',[]],
   ['Cirugía de lipedema','cirugia-lipedema-bogota','Cirugía de lipedema','CIRUGÍA CORPORAL · BOGOTÁ',['lipedema-1','lipedema-2','lipedema-3']],
   ['Mamoplastia de aumento con implantes','mamoplastia-aumento-bogota','Mamoplastia de aumento','CIRUGÍA MAMARIA · BOGOTÁ',[]],
-  ['Pexia mamaria con o sin implantes','pexia-mamaria-bogota','Pexia mamaria con o sin implantes','CIRUGÍA MAMARIA · BOGOTÁ',['pexia-1','pexia-2','pexia-3']],
+  ['Pexia mamaria con o sin implantes','pexia-mamaria-bogota','Pexia mamaria con o sin implantes','CIRUGÍA MAMARIA · BOGOTÁ',['pexia-1']],
   ['Reducción mamaria','reduccion-mamaria-bogota','Reducción mamaria','CIRUGÍA MAMARIA · BOGOTÁ',[]],
   ['Explantación mamaria','explantacion-mamaria-bogota','Explantación mamaria','CIRUGÍA MAMARIA · BOGOTÁ',[]],
   ['Ginecomastia','ginecomastia-bogota','Resección de ginecomastia masculina','CIRUGÍA MAMARIA · BOGOTÁ',[]],
-  ['Blefaroplastia','blefaroplastia-bogota','Cirugía de párpados (blefaroplastia)','CIRUGÍA FACIAL · BOGOTÁ',[]],
-  ['Liposucción de papada','liposuccion-papada-bogota','Liposucción de papada','CIRUGÍA FACIAL · BOGOTÁ',[]],
+  ['Blefaroplastia','blefaroplastia-bogota','Cirugía de párpados (blefaroplastia)','CIRUGÍA FACIAL · BOGOTÁ',['blefaroplastia-1']],
+  ['Liposucción de papada','liposuccion-papada-bogota','Liposucción de papada','CIRUGÍA FACIAL · BOGOTÁ',['papada-1','papada-2']],
   ['Lifting facial','lifting-facial-bogota','Lifting facial','CIRUGÍA FACIAL · BOGOTÁ',[]],
   ['Otoplastia','otoplastia-bogota','Otoplastia','CIRUGÍA FACIAL · BOGOTÁ',[]],
   ['Bichectomía','bichectomia-bogota','Bichectomía','CIRUGÍA FACIAL · BOGOTÁ',['bichectomia-1']],
@@ -112,7 +112,7 @@ function approvedCopy(key){
 }
 
 for(const [key,slug,title,eyebrow,gallery] of secondarySpecs){
-  configs.push({key,slug,title:`${title} en Bogotá`,eyebrow,gallery,hero:'assets/doctor-surgery.jpg',...approvedCopy(key),accent:secondaryAccents[key],className:'secondary'});
+  configs.push({key,slug,title:`${title} en Bogotá`,eyebrow,gallery,hero:['Pexia mamaria con o sin implantes','Blefaroplastia','Liposucción de papada'].includes(key)?'assets/doctor-surgery-side.jpg':'assets/doctor-surgery.jpg',...approvedCopy(key),accent:secondaryAccents[key],className:'secondary'});
 }
 
 function renderText(text){

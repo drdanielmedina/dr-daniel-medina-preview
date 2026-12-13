@@ -248,8 +248,14 @@
 .pp-results-grid:has(img[src$="lipedema-1-before.webp"]) {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
 }
-.pp-result-image:has(img[src*="/lipedema-"]) {
+.pp-result-image:has(img:is([src*="/costal-"],[src*="/lipedema-"])) {
   aspect-ratio: 537 / 942;
   background: black;
 }
-.pp-result-image:hover img[src*="/lipedema-"] { transform: none; }
+.pp-result-image:has(img:is([src*="/blefaroplastia-"],[src*="/papada-"])) {
+  aspect-ratio: 528 / 480;
+  background: black;
+}
+.pp-result-image:hover img:is([src*="/costal-"],[src*="/lipedema-"],[src*="/blefaroplastia-"],[src*="/papada-"]) { transform: none; }
+.pp-result-pair:only-child:has(img:is([src*="/pexia-"],[src*="/blefaroplastia-"])) { grid-column: 1 / -1; width: min(100%, 42rem); justify-self: center; }
+.pp-hero figure img[src$="doctor-surgery-side.jpg"] { object-position: center 30%; }
