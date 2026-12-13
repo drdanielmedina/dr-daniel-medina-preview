@@ -50,6 +50,14 @@ for (const page of pages) {
 const robots = await contentOf('robots.txt');
 const sitemap = await contentOf('sitemap.xml');
 const llms = await contentOf('llms.txt');
+const origin = 'https://www.drdanielmedina.com/';
+for (const page of pages) {
+  const url = origin + (page === 'index.html' ? '' : page.slice(0, -5));
+  const html = await contentOf(page);
+  record(html.includes(`rel="canonical" href="${url}"`) && sitemap.includes(`<loc>${url}</loc>`), `${page} dominio y sitemap coinciden`);
+  record(!/<details\b[^>]*\sopen\b/i.test(html), `${page} acordeones cerrados al inicio`);
+}
+record(robots.includes(origin+'sitemap.xml') && llms.includes(origin+'sitemap.xml'), 'SEO y GEO apuntan al dominio oficial');
 record(/User-agent:\s*\*/i.test(robots) && /Sitemap:\s*https:\/\//i.test(robots), 'robots.txt anuncia el sitemap');
 record(/<urlset[\s>]/i.test(sitemap) && (sitemap.match(/<loc>/g) || []).length >= pages.length, 'sitemap.xml contiene las páginas públicas');
 record(/^#\s+Dr\. Daniel Medina/m.test(llms), 'llms.txt identifica al doctor');

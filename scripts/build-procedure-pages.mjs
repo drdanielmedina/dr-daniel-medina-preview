@@ -7,7 +7,7 @@ const context={window:{}};
 vm.createContext(context);
 vm.runInContext(source,context);
 const details=context.window.approvedProcedureDetails;
-const base='https://manumanuel-max.github.io/dr-daniel-medina-preview/';
+const base='https://www.drdanielmedina.com/';
 
 const configs=[
   {
@@ -336,7 +336,7 @@ function page(config){
   const questions=groups.find(group=>/preguntas frecuentes/i.test(clean(group.title)));
   const international=groups.find(group=>/pacientes internacionales/i.test(clean(group.title)));
   const internationalPilot=international&&['lipo','ribs','mom'].includes(config.key)?internationalContent(international):null;
-  const canonical=`${base}${config.slug}.html`;
+  const canonical=`${base}${config.slug}`;
   const seoTitle=config.slug==='calidad-textura-piel-bogota'?'Calidad y textura de la piel en Bogotá':config.title;
   const secondary=config.className==='secondary';
   const pilot=true;
@@ -389,9 +389,9 @@ for(const config of configs)await writeFile(new URL(`${config.slug}.html`,dist),
 const sitemap=`<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>${base}</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>${base}trayectoria.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>${base}otros-procedimientos.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-${configs.map(config=>`  <url><loc>${base}${config.slug}.html</loc><changefreq>monthly</changefreq><priority>${['lipo','ribs','mom'].includes(config.key)?'0.9':'0.8'}</priority></url>`).join('\n')}
+  <url><loc>${base}trayectoria</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>${base}otros-procedimientos</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+${configs.map(config=>`  <url><loc>${base}${config.slug}</loc><changefreq>monthly</changefreq><priority>${['lipo','ribs','mom'].includes(config.key)?'0.9':'0.8'}</priority></url>`).join('\n')}
 </urlset>
 `;
 await writeFile(new URL('sitemap.xml',dist),sitemap);

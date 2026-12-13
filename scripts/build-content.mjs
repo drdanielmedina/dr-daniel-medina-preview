@@ -22,7 +22,7 @@ let html=await readFile(indexPath,'utf8');
 const rendered=`<!-- REVIEWS:START -->${cards}<!-- REVIEWS:END -->`;
 if(html.includes('<!-- REVIEWS:START -->')) html=html.replace(/<!-- REVIEWS:START -->[\s\S]*?<!-- REVIEWS:END -->/,rendered);
 else html=html.replace(/<div class="review-track">[\s\S]*?<\/div><div class="review-controls">/,`<div class="review-track">${rendered}</div><div class="review-controls">`);
-html=html.replace(/<script type="application\/ld\+json" id="reviews-schema">[\s\S]*?<\/script>/,`<script type="application/ld+json" id="reviews-schema">${JSON.stringify({'@context':'https://schema.org','@type':'Physician','@id':'https://manumanuel-max.github.io/dr-daniel-medina-preview/#doctor',name:'Dr. Daniel Medina',review:reviewSchema})}</script>`);
+html=html.replace(/<script type="application\/ld\+json" id="reviews-schema">[\s\S]*?<\/script>/,`<script type="application/ld+json" id="reviews-schema">${JSON.stringify({'@context':'https://schema.org','@type':'Physician','@id':'https://www.drdanielmedina.com/#doctor',name:'Dr. Daniel Medina',review:reviewSchema})}</script>`);
 const faq=[...html.matchAll(/<details[^>]*>\s*<summary[^>]*data-es="([^"]+)"[^>]*>[\s\S]*?<\/summary>\s*<p[^>]*data-es="([^"]+)"/g)].map(match=>({'@type':'Question',name:match[1],acceptedAnswer:{'@type':'Answer',text:match[2]}}));
 html=html.replace(/<script type="application\/ld\+json" id="faq-schema">[\s\S]*?<\/script>/,`<script type="application/ld+json" id="faq-schema">${JSON.stringify({'@context':'https://schema.org','@type':'FAQPage',mainEntity:faq})}</script>`);
 await writeFile(indexPath,html);
