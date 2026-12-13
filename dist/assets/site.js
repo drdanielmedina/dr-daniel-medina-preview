@@ -66,7 +66,7 @@ const procedures={
     kicker:{es:'Body definition',en:'Body definition'},
     title:{es:'Liposucción 360 de alta definición (HD) en Bogotá',en:'360 high-definition (HD) liposuction in Bogotá'},
     intro:{es:'Retira la grasa localizada y define el contorno natural de tu músculo, con un plan hecho para tu cuerpo por un cirujano plástico certificado.',en:'Remove localized fat and define your muscles’ natural contours with a plan designed for your body by a certified plastic surgeon.'},
-    gallery:['lipo-hd-1.jpg','lipo-hd-2.jpg','lipo-hd-3.jpg','lipo-hd-4.jpg','lipo-hd-male-1.jpg','lipo-hd-male-2.jpg'],
+    gallery:['lipo-hd-1.jpg','lipo-hd-2.jpg','lipo-hd-male-1.jpg','lipo-hd-male-2.jpg'],
     sections:[
       {title:{es:'¿Qué es la liposucción HD?',en:'What is HD liposuction?'},body:{es:'La liposucción HD es una cirugía en la que retiramos el exceso de grasa profunda y, en las zonas donde se marcan los músculos, definimos sus sombras naturales. Así logramos un cuerpo esculpido y atlético, acorde con tu actividad física.',en:'HD liposuction removes excess deep fat and defines the natural shadows in areas where muscles are visible, creating a sculpted, athletic contour suited to your level of physical activity.'}},
       {title:{es:'Tecnologías',en:'Technologies'},body:{es:'Combino tres tecnologías: VASER, que ablanda la grasa con ultrasonido; MicroAire, una cánula con vibración que facilita un trabajo suave y uniforme; y tecnología de retracción, que ayuda a que la piel se adapte al nuevo contorno.',en:'Three technologies are combined: VASER ultrasound, MicroAire power-assisted cannula and skin-retraction technology to help the skin adapt to the new contour.'}},

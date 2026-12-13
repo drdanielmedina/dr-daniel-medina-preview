@@ -17,7 +17,7 @@ const configs=[
     accent:'Definición que parte de tu anatomía.',
     description:'Liposucción de alta definición con planeación individualizada, seguridad y acompañamiento médico en Bogotá.',
     intro:'Esculpimos el contorno para revelar la definición natural de tu musculatura.',
-    hero:'assets/doctor-surgery.jpg',gallery:['lipo-hd-1','lipo-hd-2','lipo-hd-3','lipo-hd-4']
+    hero:'assets/doctor-surgery.jpg',gallery:['lipo-hd-1','lipo-hd-2']
   },
   {
     key:'ribs',slug:'remodelacion-costal-bogota',
