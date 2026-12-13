@@ -42,7 +42,7 @@ const configs=[
 const secondarySpecs=[
   ['Abdominoplastia','abdominoplastia-bogota','Abdominoplastia','CIRUGÍA CORPORAL · BOGOTÁ',[]],
   ['Aumento de glúteos','aumento-gluteos-bogota','Aumento de glúteos','CIRUGÍA CORPORAL · BOGOTÁ',[]],
-  ['Cirugía de lipedema','cirugia-lipedema-bogota','Cirugía de lipedema','CIRUGÍA CORPORAL · BOGOTÁ',[]],
+  ['Cirugía de lipedema','cirugia-lipedema-bogota','Cirugía de lipedema','CIRUGÍA CORPORAL · BOGOTÁ',['lipedema-1','lipedema-2','lipedema-3']],
   ['Mamoplastia de aumento con implantes','mamoplastia-aumento-bogota','Mamoplastia de aumento','CIRUGÍA MAMARIA · BOGOTÁ',[]],
   ['Pexia mamaria con o sin implantes','pexia-mamaria-bogota','Pexia mamaria con o sin implantes','CIRUGÍA MAMARIA · BOGOTÁ',['pexia-1','pexia-2','pexia-3']],
   ['Reducción mamaria','reduccion-mamaria-bogota','Reducción mamaria','CIRUGÍA MAMARIA · BOGOTÁ',[]],
