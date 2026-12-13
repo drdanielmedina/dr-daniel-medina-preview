@@ -254,9 +254,9 @@
   background: black;
 }
 .pp-result-image:hover img:is([src*="/costal-"],[src*="/lipedema-"],[src*="/blefaroplastia-"],[src*="/papada-"]) { transform: none; }
-.pp-hero figure img[src$="doctor-surgery-side.jpg"] { object-position: center 30%; }
+.pp-hero figure img[src$="doctor-surgery-side.jpg"] { object-position: center 8%; }
 .pp-hero figure img[src*="doctor-or-"] { object-position: center 24%; }
-.pp-hero figure img[src*="doctor-portrait-"] { object-position: 53% top; }
+.pp-hero figure img:is([src$="doctor-or-20.jpg"],[src$="doctor-or-11.jpg"],[src$="doctor-or-05.jpg"],[src$="doctor-or-32.jpg"]) { object-position: center 4%; }
 
 .pp-results-grid {
   display:flex;
