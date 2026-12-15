@@ -1,14 +1,20 @@
 /* Featured procedures */
-.procedures .procedure-entry[href*="liposuccion"]{--case:url(results/lipo-hd-1-after.webp)}
-.procedures .procedure-entry[href*="remodelacion"]{--case:url(results/costal-1-after.webp)}
-.procedures .procedure-entry[href*="mommy"]{--case:url(results/mommy-1-after.webp)}
+.procedures .procedure-entry[href*="liposuccion"]{--case:url(results/lipo-hd-1-after.webp);--ratio:691.2/850;--frame:50% 100%/100% auto}
+.procedures .procedure-entry[href*="remodelacion"]{--case:url(results/costal-1-after.webp);--ratio:569.22/942;--shift:-5px;--frame:50% 45%/100% auto}
+.procedures .procedure-entry[href*="mommy"]{--case:url(results/mommy-1-after.webp);--ratio:594/850;--shift:5px;--frame:50% 48%/100% auto}
 .procedures a.procedure-entry.reveal{
-  isolation:isolate;position:relative;overflow:hidden;background:#151516;color:white;
+  isolation:isolate;position:relative;overflow:hidden;--shade:linear-gradient(180deg,#101114bb,transparent 17%,#10111455 31%,#101114d9 56%,#101114 89%);background:var(--shade) #000;color:white;
   min-height:clamp(460px,39vw,640px);border-radius:26px
 }
 .procedures a.procedure-entry.reveal::before{
-  opacity:1;content:"";position:absolute;inset:0;z-index:-1;width:auto;height:auto;border:0;border-radius:0;
-  background:linear-gradient(180deg,#0006,#0003 25%,#101114dc 60%,#101114 96%),var(--case) center 32%/cover no-repeat;
+  opacity:1;content:"";position:absolute;inset:0 auto auto 50%;z-index:-1;width:auto;height:100%;
+  aspect-ratio:var(--ratio);translate:calc(-50% + var(--shift,0px)) 0;
+  mask-image:linear-gradient(to right,transparent,#000 18% 82%,transparent);
+  border:0;border-radius:0;
+  background:
+    var(--shade),
+    radial-gradient(ellipse 51% 73% at 50% 33%,transparent 40%,#000 100%),
+    var(--case) var(--frame) no-repeat #000;
   transition:transform .65s ease
 }
 @media(prefers-reduced-motion:no-preference){
