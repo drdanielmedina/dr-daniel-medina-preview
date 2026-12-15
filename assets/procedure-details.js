@@ -20,7 +20,7 @@ window.approvedProcedureDetails={
           "items": [
             "VASER: ultrasonido que ablanda la grasa para retirarla con más precisión.",
             "MicroAire: cánula con vibración que facilita un trabajo suave y uniforme.",
-            "Tecnología de retracción: ayuda a que la piel se adapte y se retraiga sobre el nuevo contorno."
+            "Tecnología de retracción Quantum: ayuda a que la piel se adapte y se retraiga sobre el nuevo contorno."
           ]
         },
         {
@@ -197,7 +197,7 @@ window.approvedProcedureDetails={
         },
         {
           "type": "p",
-          "text": "¿Duele? Durante la cirugía estás anestesiado. Después hay dolor leve-moderado, parecido al de un ejercicio muy intenso, que se controla con medicamentos y va bajando en los primeros días."
+          "text": "¿Duele? Durante la cirugía estás anestesiada. Después hay dolor leve-moderado, parecido al de un ejercicio muy intenso, que se controla con medicamentos y va bajando en los primeros días."
         },
         {
           "type": "p",
@@ -227,7 +227,7 @@ window.approvedProcedureDetails={
         {
           "type": "list",
           "items": [
-            "Valoración virtual: envías tus fotos y tu historia médica y hacemos una videollamada con el doctor para revisar si eres candidato.",
+            "Valoración virtual: envías tus fotos y tu historia médica y hacemos una videollamada con el doctor para revisar si eres candidata.",
             "Plan y fechas: definimos el procedimiento, la fecha de cirugía y cuántos días debes quedarte en Bogotá.",
             "Exámenes y valoración presencial: al llegar te haces los exámenes y la consulta presencial antes de la cirugía. Si tu vuelo dura menos de 8 horas, debes llegar a Bogotá 72 horas antes de la cirugía; si dura más de 8 horas, 96 horas antes.",
             "Cirugía y controles: cirugía, noche de hospitalización, controles y drenajes durante tu estadía.",
@@ -262,7 +262,7 @@ window.approvedProcedureDetails={
         },
         {
           "type": "p",
-          "text": "La elección de la técnica depende de tu anatomía. Durante la consulta se explican sus beneficios y limitaciones. La técnica B-Waist se realiza por punciones o incisiones muy pequeñas en la espalda. Se utiliza un piezótomo, un instrumento ultrasónico que corta el hueso con precisión y protege los tejidos blandos, y una ecografía en tiempo real para ver la costilla y la pleura durante todo el procedimiento."
+          "text": "La elección de la técnica depende de tu anatomía. Durante la consulta se explican sus beneficios y limitaciones. La técnica B-Waist se realiza por punciones en la espalda. Se utiliza un piezótomo, un instrumento ultrasónico que corta el hueso con precisión y protege los tejidos blandos, y una ecografía en tiempo real para ver la costilla y la pleura durante todo el procedimiento."
         },
         {
           "type": "p",
@@ -307,7 +307,7 @@ window.approvedProcedureDetails={
         },
         {
           "type": "p",
-          "text": "Antes de la cirugía se hacen exámenes que incluyen imágenes de tus costillas TAC con reconstrucción 3D para confirmar si eres candidato y planear el procedimiento."
+          "text": "Antes de la cirugía se hacen exámenes que incluyen imágenes de tus costillas TAC con reconstrucción 3D para confirmar si eres candidata y planear el procedimiento."
         }
       ]
     },
@@ -415,7 +415,7 @@ window.approvedProcedureDetails={
             "Las costillas empiezan a sanar en su nueva posición; el corsé se usa 24 horas al dia",
             "El dolor baja poco a poco.",
             "Vuelves a tus actividades diarias suaves; evitas cargar peso, girar el tronco con fuerza y hacer ejercicio intenso.",
-            "Si te combinaste con liposucción HD, sigues también sus cuidados (drenajes, faja)."
+            "Si se realiza junto con Liposucción HD, sigue también sus indicaciones de cuidado (drenajes y faja)."
           ]
         },
         {
@@ -525,7 +525,7 @@ window.approvedProcedureDetails={
         },
         {
           "type": "p",
-          "text": "Nuestro compromiso de seguridad: cirujano plástico certificado y entrenado en la técnica WASP (B-Waist), ecografía durante la cirugía, anestesiólogo presente, seguimiento de tus signos vitales en tiempo real con Apple Watch y la aplicación LISA, y cirugía en la Clínica Dhara, habilitada en Bogotá. Si no eres candidato seguro, no te operamos."
+          "text": "Nuestro compromiso de seguridad: cirujano plástico certificado y entrenado en la técnica WASP (B-Waist), ecografía durante la cirugía, anestesiólogo presente, seguimiento de tus signos vitales en tiempo real con Apple Watch y la aplicación LISA, y cirugía en la Clínica Dhara, habilitada en Bogotá. Si no eres una candidata adecuada, no te operamos."
         }
       ]
     },
@@ -572,7 +572,7 @@ window.approvedProcedureDetails={
         {
           "type": "list",
           "items": [
-            "Valoración virtual: envías tus fotos y tu historia médica por WhatsApp y hacemos una videollamada con el doctor para revisar si eres candidato.",
+            "Valoración virtual: envías tus fotos y tu historia médica por WhatsApp y hacemos una videollamada con el doctor para revisar si eres candidata.",
             "Plan y fechas: definimos el procedimiento, la fecha de cirugía y cuántos días debes quedarte en Bogotá.",
             "Exámenes y valoración presencial: al llegar te haces los exámenes, incluidas las imágenes de tus costillas, y la consulta presencial. Si tu vuelo dura menos de 8 horas, llegas 72 horas antes de la cirugía; si dura más de 8 horas, 96 horas antes.",
             "Cirugía y controles: cirugía, vigilancia posoperatoria y controles durante tu estadía.",

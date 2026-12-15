@@ -15,19 +15,26 @@ lightbox?.addEventListener('close',()=>{document.body.style.overflow='';lightbox
 const languageButton = document.querySelector('.pp-lang');
 const textNodes = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
 const localized = [];
+function translation(key) {
+  if (Object.hasOwn(procedureEnglish,key)) return procedureEnglish[key];
+  const lower = key.charAt(0).toLowerCase() + key.slice(1);
+  if (Object.hasOwn(procedureEnglish,lower)) return procedureEnglish[lower];
+  const result = /^(Antes|Después), resultado (\d+) de (.+)$/.exec(key);
+  if(result && procedureEnglish[result[3]]) return procedureEnglish[result[3]]+' · '+procedureEnglish[result[1]]+' · '+result[2];
+}
 while (textNodes.nextNode()) {
   const node = textNodes.currentNode;
   const original = node.data;
   const key = original.trim();
-  if (Object.hasOwn(procedureEnglish, key)) {
-    localized.push(en => { node.data = en ? original.replace(key, procedureEnglish[key]) : original; });
+  if (translation(key)) {
+    localized.push(en => { node.data = en ? original.replace(key, translation(key)) : original; });
   }
 }
 for (const attr of ['title','alt','aria-label']) {
   for (const el of document.querySelectorAll('['+attr+']')) {
     const original = el.getAttribute(attr);
-    if (Object.hasOwn(procedureEnglish, original)) {
-      localized.push(en => el.setAttribute(attr, en ? procedureEnglish[original] : original));
+    if (translation(original)) {
+      localized.push(en => el.setAttribute(attr, en ? translation(original) : original));
     }
   }
 }

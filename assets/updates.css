@@ -1,0 +1,58 @@
+/* Featured procedures */
+.procedures .procedure-entry[href*="liposuccion"]{--case:url(results/lipo-hd-1-after.webp)}
+.procedures .procedure-entry[href*="remodelacion"]{--case:url(results/costal-1-after.webp)}
+.procedures .procedure-entry[href*="mommy"]{--case:url(results/mommy-1-after.webp)}
+.procedures a.procedure-entry.reveal{
+  isolation:isolate;position:relative;overflow:hidden;background:#151516;color:white;
+  min-height:clamp(460px,39vw,640px);border-radius:26px
+}
+.procedures a.procedure-entry.reveal::before{
+  opacity:1;content:"";position:absolute;inset:0;z-index:-1;width:auto;height:auto;border:0;border-radius:0;
+  background:linear-gradient(180deg,#0006,#0003 25%,#101114dc 60%,#101114 96%),var(--case) center 32%/cover no-repeat;
+  transition:transform .65s ease
+}
+@media(prefers-reduced-motion:no-preference){
+  .procedures a.procedure-entry.reveal:is(:hover,:focus-visible)::before{transform:scale(1.045)}
+}
+.procedures a.procedure-entry.reveal :is(span,p,h3),.procedures a.procedure-entry.reveal::after{color:white;opacity:1}
+.procedures a.procedure-entry.reveal h3{font-size:clamp(1.85rem,3vw,3.6rem);text-wrap:balance}
+.procedures a.procedure-entry.reveal .card-link{border-color:#fff9}
+.procedures a.procedure-entry.reveal>div{margin-top:auto;text-shadow:0 1px 10px #0009}
+.membership{display:flex;align-items:center;gap:1.4rem;margin-top:1.5rem}
+.membership>a{flex:0 0 30%}
+.membership>a img{width:100%;border-radius:18px}
+.membership div img{width:64px}
+.membership div p{font-size:clamp(1rem,1.35vw,1.4rem);margin:.55rem 0;line-height:1.4}
+.site-footer-links{flex-wrap:wrap}
+.form-policy{grid-column:1/-1;font-size:.92rem;text-decoration:underline}
+ul.procedure-links li,ul.procedure-links li:hover{padding:0}
+ul.procedure-links li:after{display:none}
+ul.procedure-links li a{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem .2rem;transition:padding .2s}
+ul.procedure-links li a:is(:hover,:focus-visible){padding-left:.65rem}
+ul.procedure-links li a:after{content:"VER";font-size:.72rem;letter-spacing:.1em}
+html[lang=en] ul.procedure-links li a:after{content:"VIEW"}
+.review-slide>p:not(.review-collapsible),.review-slide>p.expanded{display:block!important;overflow:visible!important;max-height:none!important;-webkit-line-clamp:unset}
+.review-slide>p{overflow-wrap:anywhere;white-space:normal}
+.review-track .review-slide{height:auto;max-height:none}
+.pp-results-grid .pp-result-image:has(img[src*="caso-"]){background:black;aspect-ratio:auto}
+.pp-results-grid .pp-result-image img[src*="caso-"]{height:auto;display:block;object-fit:contain;transform:none}
+.treatment-view .pp-result-image{width:min(100%,25rem);aspect-ratio:auto;border-radius:24px;justify-self:center}
+.treatment-view .pp-result-image img{height:auto;display:block}
+.procedure-aveli .pp-trust{grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr))}
+.procedure-aveli .pp-trust a{color:white;text-decoration:underline}
+.pp-travel-steps p::first-letter,.pp-travel-details p::first-letter,.pp-data-card strong::first-letter{text-transform:uppercase}
+.legal nav{display:flex;justify-content:space-between;align-items:center;padding:1rem 5%;border-bottom:1px solid #ddd;background:#fff}
+.legal nav img{width:148px}
+.legal nav button{background:#333;color:white;padding:.7rem 1.3rem;border:none;border-radius:3rem;cursor:pointer}
+.legal main{margin:auto;max-width:52rem;padding:4rem 1.5rem;line-height:1.7;overflow-wrap:anywhere}
+.legal article header{position:static;display:block;padding:0}
+.legal :is(h1,[role=heading],h2,h3){font-family:Aguila,Georgia,serif;font-weight:400;line-height:1.12;text-wrap:balance}
+.legal :is(h1,[role=heading]){font-size:clamp(2.4rem,6vw,4.8rem);margin-bottom:2rem}
+.legal h2{font-size:clamp(2rem,4vw,3rem);margin:3rem 0 1rem}
+.legal h3{font-size:1.55rem;margin:1.75rem 0 1rem}
+.legal p,.legal ul{margin:1rem 0}
+.legal ul{list-style:disc;padding-left:1.25rem}
+.legal main a{text-decoration:underline;text-underline-offset:3px}
+.legal details{margin:2rem 0;padding:1.5rem;background:#f5f4f1;border-radius:18px}
+.legal details a{display:block;padding:.4rem}
+html[lang=es] .legal article[lang=en],html[lang=en] .legal article[lang=es]{display:none}
