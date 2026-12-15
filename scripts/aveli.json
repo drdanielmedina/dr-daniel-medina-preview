@@ -1,0 +1,329 @@
+{
+  "config": {
+    "key": "aveli",
+    "slug": "aveli-celulitis-bogota",
+    "eyebrow": "AVÉLI® · TRATAMIENTO DE CELULITIS · BOGOTÁ",
+    "title": "Tratamiento para la celulitis con Avéli® en Bogotá",
+    "accent": "Precisión que transforma la textura de tu piel.",
+    "intro": "Tratamos la celulitis desde su origen estructural, liberando las bandas fibrosas responsables de los hoyuelos para favorecer una piel de apariencia más lisa y uniforme.",
+    "description": "Conoce el tratamiento de la celulitis con Avéli® en Bogotá, sus indicaciones, riesgos y recuperación con el Dr. Daniel Medina.",
+    "hero": "assets/doctor-or-11.jpg",
+    "gallery": [],
+    "quick": "Los tiempos y las indicaciones definitivas dependen de tu valoración médica, tu evolución y de si Avéli® se realiza de manera independiente o en combinación con otros procedimientos.",
+    "cta": "Una piel más uniforme comienza con un plan diseñado para ti.",
+    "lead": "Descubre si Avéli® es el tratamiento adecuado para mejorar la apariencia de tu piel. Agenda una valoración personalizada con el Dr. Daniel Medina y conoce las alternativas de tratamiento según tu anatomía y tus objetivos.",
+    "result": "Una piel de apariencia más lisa y uniforme, respetando las características naturales de tu cuerpo. Cada anatomía, tratamiento y proceso de recuperación es diferente. Los resultados pueden variar de una paciente a otra."
+  },
+  "groups": [
+    {
+      "title": "¿Qué es Avéli®?",
+      "blocks": [
+        {
+          "type": "subhead",
+          "text": "Un tratamiento que actúa desde el origen"
+        },
+        {
+          "type": "p",
+          "text": "Avéli® es una tecnología mínimamente invasiva diseñada para reducir la apariencia de la celulitis mediante la identificación y liberación selectiva de las bandas fibrosas que generan depresiones en la piel."
+        },
+        {
+          "type": "p",
+          "text": "A diferencia de otros tratamientos que actúan sobre la superficie cutánea, Avéli® aborda directamente una de las principales causas estructurales de la celulitis."
+        },
+        {
+          "type": "p",
+          "text": "La celulitis no está relacionada únicamente con la acumulación de grasa. Debajo de la piel existen bandas de tejido conectivo que pueden generar puntos de tracción, dando lugar a los hoyuelos característicos de la piel de naranja."
+        },
+        {
+          "type": "p",
+          "text": "Avéli® permite liberar de manera selectiva estas bandas, reduciendo la apariencia de las depresiones y favoreciendo una superficie cutánea más uniforme."
+        },
+        {
+          "type": "p",
+          "text": "Cada tratamiento se planifica de acuerdo con tu anatomía, la distribución de la celulitis y las características de tu piel."
+        },
+        {
+          "type": "subhead",
+          "text": "Tecnología al servicio de la precisión"
+        },
+        {
+          "type": "p",
+          "text": "Avéli® incorpora un sistema de subcisión dirigida y verificable que permite al cirujano"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Identificar las bandas fibrosas responsables de los hoyuelos.",
+            "Liberar selectivamente las bandas que generan tracción sobre la piel.",
+            "Verificar su liberación durante el procedimiento.",
+            "Personalizar el tratamiento según las características anatómicas de cada paciente."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Esta tecnología cuenta con autorización de comercialización de la FDA de Estados Unidos para la reducción a largo plazo de la apariencia de la celulitis en glúteos y muslos de mujeres adultas."
+        },
+        {
+          "type": "subhead",
+          "text": "Recuperación y expectativas"
+        },
+        {
+          "type": "p",
+          "text": "Al tratarse de un procedimiento mínimamente invasivo, Avéli® puede realizarse de manera ambulatoria cuando no se combina con otras cirugías."
+        },
+        {
+          "type": "p",
+          "text": "Durante la recuperación es habitual presentar inflamación, sensibilidad y hematomas en las zonas tratadas. Los resultados se aprecian progresivamente a medida que los tejidos evolucionan."
+        },
+        {
+          "type": "p",
+          "text": "Avéli® no es un procedimiento para perder peso, eliminar grasa localizada ni corregir directamente la flacidez. Su objetivo es mejorar específicamente la apariencia de los hoyuelos asociados a la celulitis."
+        }
+      ]
+    },
+    {
+      "title": "¿Para quién es y para quién no?",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Eres mayor de 18 años y gozas de buena salud general.",
+            "Presentas celulitis visible en glúteos o muslos.",
+            "Tienes hoyuelos o depresiones cutáneas asociados a bandas fibrosas.",
+            "Buscas mejorar la uniformidad y apariencia de tu piel.",
+            "Tienes expectativas realistas frente a los resultados.",
+            "Puedes cumplir con los cuidados posteriores al procedimiento."
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Buscas eliminar grasa localizada o bajar de peso.",
+            "Presentas flacidez cutánea pronunciada que requiere otro tratamiento.",
+            "Estás embarazada o en periodo de lactancia.",
+            "Presentas infecciones o lesiones activas en las zonas a tratar.",
+            "Tienes alteraciones de coagulación o condiciones médicas no controladas.",
+            "Esperas eliminar por completo y de manera permanente toda la celulitis."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Durante la valoración identificaremos el origen de las irregularidades de tu piel y determinaremos si Avéli® es el tratamiento adecuado para ti o si necesitas un abordaje complementario."
+        }
+      ]
+    },
+    {
+      "title": "Datos clave",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Duración del procedimiento"
+        },
+        {
+          "type": "p",
+          "text": "Aproximadamente 1 hora."
+        },
+        {
+          "type": "p",
+          "text": "Tipo de anestesia"
+        },
+        {
+          "type": "p",
+          "text": "Generalmente local. Puede variar si se combina con otros procedimientos quirúrgicos."
+        },
+        {
+          "type": "p",
+          "text": "Hospitalización"
+        },
+        {
+          "type": "p",
+          "text": "Habitualmente ambulatorio cuando se realiza de manera independiente."
+        },
+        {
+          "type": "p",
+          "text": "Regreso al trabajo"
+        },
+        {
+          "type": "p",
+          "text": "Entre 24 horas y una semana, dependiendo de la actividad laboral y la evolución de cada paciente."
+        },
+        {
+          "type": "p",
+          "text": "Regreso al ejercicio"
+        },
+        {
+          "type": "p",
+          "text": "Progresivo, según la recuperación y las indicaciones del cirujano. Se deben evitar inicialmente las actividades físicas de alta intensidad."
+        },
+        {
+          "type": "p",
+          "text": "Uso de prendas de compresión"
+        },
+        {
+          "type": "p",
+          "text": "Según las características del procedimiento y las indicaciones médicas."
+        },
+        {
+          "type": "p",
+          "text": "Resultados visibles"
+        },
+        {
+          "type": "p",
+          "text": "Los primeros cambios pueden apreciarse aproximadamente al mes, con una valoración más completa alrededor de los tres meses."
+        },
+        {
+          "type": "p",
+          "text": "Duración de los resultados"
+        },
+        {
+          "type": "p",
+          "text": "Estudios clínicos respaldan el mantenimiento de la mejoría hasta los 12 meses de seguimiento."
+        },
+        {
+          "type": "p",
+          "text": "Número de sesiones"
+        },
+        {
+          "type": "p",
+          "text": "Generalmente una sesión, de acuerdo con la valoración individual."
+        }
+      ]
+    },
+    {
+      "title": "Recuperación paso a paso",
+      "blocks": [
+        {
+          "type": "subhead",
+          "text": "Primera semana"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Es habitual presentar hematomas, inflamación y sensibilidad en las zonas tratadas.",
+            "Las molestias se manejan con los medicamentos formulados por el especialista.",
+            "Puedes retomar progresivamente tus actividades cotidianas según tu evolución.",
+            "Debes evitar actividades físicas intensas hasta contar con autorización médica.",
+            "Se realizan los controles correspondientes para evaluar tu recuperación."
+          ]
+        },
+        {
+          "type": "subhead",
+          "text": "Primer mes"
+        },
+        {
+          "type": "list",
+          "items": [
+            "La inflamación y los hematomas disminuyen progresivamente.",
+            "Pueden aparecer pequeñas zonas de endurecimiento que se suavizan durante la recuperación.",
+            "Comienzan a apreciarse los cambios en la profundidad de los hoyuelos y la apariencia de la piel.",
+            "El regreso al ejercicio se realiza de acuerdo con las indicaciones del doctor."
+          ]
+        },
+        {
+          "type": "subhead",
+          "text": "De 3 a 12 meses"
+        },
+        {
+          "type": "list",
+          "items": [
+            "La mejoría en la apariencia de la celulitis puede apreciarse con mayor claridad.",
+            "Los tejidos continúan su proceso de adaptación.",
+            "Se evalúa la uniformidad de la superficie cutánea y la evolución del tratamiento.",
+            "Estudios clínicos han documentado el mantenimiento de los beneficios durante un año de seguimiento."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Cada paciente tiene un proceso de recuperación diferente. Si Avéli® se realiza junto con otra cirugía, los tiempos y cuidados pueden variar."
+        }
+      ]
+    },
+    {
+      "title": "Pacientes internacionales",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "¿Vienes desde otro país? Te acompañamos en todo el proceso"
+        },
+        {
+          "type": "p",
+          "text": "Si deseas realizarte un tratamiento para la celulitis con Avéli® en Bogotá, te acompañamos en la planificación de tu procedimiento, desde la primera valoración hasta el seguimiento de tu recuperación. Nuestro objetivo es que puedas organizar tu viaje con tranquilidad, contando con orientación médica y un plan personalizado."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Valoración virtual: Revisamos tu historia médica y las características de las zonas que deseas tratar mediante una consulta virtual con el doctor.",
+            "Plan y fechas: Definimos si Avéli® es adecuado para ti, organizamos la fecha del procedimiento y establecemos el tiempo de permanencia recomendado en Bogotá.",
+            "Exámenes y valoración presencial: Al llegar a Bogotá, realizamos la valoración presencial y los exámenes médicos que sean necesarios.",
+            "Procedimiento y controles: Realizamos el tratamiento y programamos los controles necesarios durante tu estadía.",
+            "Regreso a casa: Podrás regresar a tu país cuando el doctor autorice tu viaje. Continuamos acompañando tu recuperación mediante nuestros canales de seguimiento."
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Tiempo de estadía: Se establece de acuerdo con tu procedimiento, evolución y si realizas cirugías adicionales.",
+            "Vuelo de regreso: La fecha de regreso debe contar con autorización médica para reducir los riesgos asociados a viajar después de un procedimiento.",
+            "Acompañante: Te orientamos sobre la necesidad de contar con acompañamiento durante tu recuperación.",
+            "Alojamiento y traslados: Contamos con hoteles y servicios de transporte aliados para facilitar tu estadía en Bogotá.",
+            "Idioma: Te atendemos en español e inglés.",
+            "Pagos: Recibimos dólares y pesos colombianos mediante transferencia, enlace de pago, tarjeta o efectivo."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Preguntas frecuentes",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "¿Qué diferencia a Avéli® de otros tratamientos para la celulitis? Avéli® permite identificar, liberar y verificar las bandas fibrosas responsables de los hoyuelos de la celulitis. Su enfoque se dirige a una de las principales causas estructurales de estas depresiones, en lugar de actuar únicamente sobre la superficie de la piel."
+        },
+        {
+          "type": "p",
+          "text": "¿Avéli® elimina completamente la celulitis? Su objetivo es reducir la apariencia de la celulitis y mejorar la uniformidad de la piel. El grado de mejoría depende de la anatomía, la severidad de la celulitis y las características individuales de cada paciente."
+        },
+        {
+          "type": "p",
+          "text": "¿Cuánto cuesta el tratamiento con Avéli® en Bogotá? El valor depende de las zonas a tratar, la extensión del procedimiento y si se combina con otras intervenciones. Por esta razón, el precio se establece después de una valoración personalizada con el Dr. Daniel Medina."
+        },
+        {
+          "type": "p",
+          "text": "¿Cuántas sesiones de Avéli® necesito? Avéli® está diseñado para realizarse generalmente en una sola sesión. Durante la valoración se determinará el alcance del tratamiento según tus necesidades."
+        },
+        {
+          "type": "p",
+          "text": "¿El procedimiento es doloroso? Cuando se realiza de manera independiente, generalmente se utiliza anestesia local para controlar las molestias. Después del procedimiento puedes experimentar sensibilidad, dolor leve y hematomas, que suelen disminuir progresivamente."
+        },
+        {
+          "type": "p",
+          "text": "¿Cuándo puedo ver los resultados? Los primeros cambios pueden apreciarse aproximadamente al mes, cuando disminuyen la inflamación y los hematomas. La evolución del tratamiento puede evaluarse con mayor claridad alrededor de los tres meses."
+        },
+        {
+          "type": "p",
+          "text": "¿Cuánto duran los resultados de Avéli®? Estudios clínicos han demostrado que la mejoría en la apariencia de la celulitis puede mantenerse durante al menos 12 meses de seguimiento. La duración y el grado de mejoría pueden variar entre pacientes."
+        },
+        {
+          "type": "p",
+          "text": "¿Se puede combinar Avéli® con una liposucción de alta definición? En determinados casos, Avéli® puede considerarse como parte de un plan de contorno corporal. Mientras la liposucción actúa sobre los depósitos de grasa, Avéli® se enfoca en las bandas fibrosas responsables de los hoyuelos de la celulitis. La posibilidad de combinar ambos procedimientos se determina durante la valoración, considerando tu anatomía, estado de salud y seguridad quirúrgica."
+        },
+        {
+          "type": "p",
+          "text": "¿Avéli® también elimina la flacidez? No. Avéli® está diseñado para tratar las depresiones asociadas a la celulitis. Si presentas flacidez, el doctor evaluará si necesitas otras tecnologías o procedimientos complementarios."
+        },
+        {
+          "type": "p",
+          "text": "¿Avéli® deja cicatrices? El dispositivo se introduce mediante pequeños accesos en la piel. Aunque las marcas pueden ser discretas, su apariencia final depende de la técnica, la cicatrización y las características individuales de cada paciente."
+        },
+        {
+          "type": "p",
+          "text": "¿Qué riesgos tiene Avéli®? Como cualquier procedimiento médico, Avéli® tiene riesgos. Los efectos secundarios más frecuentes incluyen hematomas, sensibilidad, inflamación, dolor y endurecimiento localizado. También pueden presentarse infecciones, sangrado, cicatrices, alteraciones de la sensibilidad o irregularidades cutáneas. Durante la valoración, el doctor te explicará los riesgos y cuidados específicos de tu tratamiento."
+        },
+        {
+          "type": "p",
+          "text": "¿La celulitis puede aparecer nuevamente? Aunque Avéli® busca una mejoría duradera mediante la liberación de las bandas fibrosas tratadas, factores como el envejecimiento, los cambios hormonales y las características individuales de la piel pueden influir en su apariencia con el paso del tiempo."
+        }
+      ]
+    }
+  ]
+}

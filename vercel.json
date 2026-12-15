@@ -3,5 +3,29 @@
   "buildCommand": "node scripts/build-vercel.mjs",
   "outputDirectory": "dist",
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "drdanielmedina.vercel.app"
+        }
+      ],
+      "destination": "https://www.drdanielmedina.com/:path*",
+      "statusCode": 301
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "dr-daniel-medina.vercel.app"
+        }
+      ],
+      "destination": "https://www.drdanielmedina.com/:path*",
+      "statusCode": 301
+    }
+  ]
 }

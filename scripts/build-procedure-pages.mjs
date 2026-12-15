@@ -95,6 +95,9 @@ const editorialCase=value=>{
   const lower=String(value).trim().toLocaleLowerCase('es');
   return lower.charAt(0).toLocaleUpperCase('es')+lower.slice(1);
 };
+const aveli=JSON.parse(await readFile(new URL('./aveli.json',import.meta.url),'utf8'));
+configs.push(aveli.config);
+details.aveli=aveli.groups;
 const heroTitle=config=>({
   'liposuccion-alta-definicion-bogota':'Liposucción de <span class="pp-title-accent">alta definición</span> en Bogotá',
   'remodelacion-costal-bogota':'Remodelación <span class="pp-title-accent">costal</span> en Bogotá',
@@ -171,6 +174,7 @@ function treatmentAreas(config,group){
   const index=group.blocks.findIndex(block=>/^ZONAS? /i.test(block.text||''));
   const areas={
     lipo:'Abdomen, cintura, espalda, flancos, brazos, muslos y otras zonas que resulten apropiadas después de una valoración.',
+    aveli:'Glúteos y muslos.',
     ribs:'Región costal inferior y contorno de la cintura, según la técnica indicada.',
   }[config.key] || (index>=0 ? group.blocks[index+1]?.text : '');
   if(!areas)return '';
@@ -263,7 +267,7 @@ function embeddedData(blocks){
 }
 
 function renderPilotData(pairs){
-  return `<div class="pp-pilot-data pp-pilot-data-${pairs.length}">${pairs.map(([label,value],index)=>`<article class="pp-data-card"><span>0${index+1}</span><p>${escape(label)}</p><strong>${escape(value)}</strong></article>`).join('')}</div>`;
+  return `<div class="pp-pilot-data pp-pilot-data-${pairs.length}">${pairs.map(([label,value],index)=>`<article class="pp-data-card"><span>0${index+1}</span><p>${escape(label)}</p><strong>${escape(capitalize(value))}</strong></article>`).join('')}</div>`;
 }
 
 function renderPilotTimeline(blocks){
@@ -275,10 +279,10 @@ function renderPilotTimeline(blocks){
   return `<div class="pp-pilot-timeline">${stages.map((stage,index)=>`<article><span>0${index+1}</span><h3>${escape(stage.title)}</h3>${renderBlocks(stage.blocks)}</article>`).join('')}</div>`;
 }
 
-function renderCandidateCards(blocks){
+function renderCandidateCards(blocks,key){
   const lists=blocks.filter(block=>block.type==='list');
   const paragraphs=blocks.filter(block=>block.type==='p').map(block=>clean(block.text));
-  const yesTitle='Puedes ser candidato si';
+  const yesTitle=key==='aveli'?'Puedes ser candidata si':'Puedes ser candidato si';
   const noTitle='Puede no ser para ti si';
   const note=paragraphs.at(-1);
   return `<div class="pp-candidate-layout"><article class="pp-candidate-card pp-candidate-yes"><span aria-hidden="true">✓</span><h3>${escape(yesTitle)}</h3>${lists[0]?renderBlocks([lists[0]]):''}</article><article class="pp-candidate-card pp-candidate-no"><span aria-hidden="true">×</span><h3>${escape(noTitle)}</h3>${lists[1]?renderBlocks([lists[1]]):''}</article>${note?`<p class="pp-candidate-note">${escape(note)}</p>`:''}</div>`;
@@ -293,9 +297,10 @@ function renderRiskMatrix(blocks){
   return `<div class="pp-risk-intro"><p>${escape(intro)}</p></div><div class="pp-risk-grid">${rows.map(([risk,meaning,prevention],index)=>`<article><span>0${index+1}</span><h3>${escape(risk)}</h3><p>${escape(meaning)}</p><div><strong>Cómo se minimiza</strong><p>${escape(prevention)}</p></div></article>`).join('')}</div><p class="pp-risk-note">${escape(note)}</p>`;
 }
 
+function capitalize(value){return value.charAt(0).toUpperCase()+value.slice(1)}
 function splitLabel(value){
   const text=clean(value);const colon=text.indexOf(':');
-  return colon>0?[text.slice(0,colon),text.slice(colon+1).trim()]:['',text];
+  return colon>0?[text.slice(0,colon),capitalize(text.slice(colon+1).trim())]:['',text];
 }
 
 function internationalContent(group){
@@ -314,7 +319,11 @@ function internationalContent(group){
   };
 }
 
+const treatmentImages = {};
 function gallery(config){
+  const photo=treatmentImages[config.slug];
+  if(photo)return `<section class="pp-section treatment-view"><div class="pp-heading"><p class="eyebrow">EL PROCEDIMIENTO</p><h2>${escape(config.title)}</h2></div><button class="pp-result-image" type="button" data-lightbox-src="assets/results/${photo}.webp"><img src="assets/results/${photo}.webp" loading="lazy" alt="${escape(config.title)}"></button></section>`;
+  if(config.result)return `<section class="pp-section" id="resultados"><div class="pp-heading"><p class="eyebrow">RESULTADOS</p><h2>Qué puedes esperar</h2></div><p>${escape(config.result)}</p></section>`;
   if(!config.gallery.length)return '';
   return `<section class="pp-section pp-results" id="resultados"><div class="pp-heading"><p class="eyebrow">RESULTADOS</p><h2>Antes y después</h2><p>Haz clic en cualquier imagen para verla en mayor tamaño. Cada paciente y cada proceso de recuperación son diferentes.</p></div><div class="pp-results-grid">${config.gallery.map((name,index)=>`<div class="pp-result-pair"><figure class="pp-comparison"><button class="pp-result-image" type="button" data-lightbox-src="assets/results/${name}-before.webp"><img src="assets/results/${name}-before.webp" alt="Antes, resultado ${index+1} de ${escape(config.title)}" loading="lazy"></button><figcaption>Antes</figcaption></figure><figure class="pp-comparison"><button class="pp-result-image" type="button" data-lightbox-src="assets/results/${name}-after.webp"><img src="assets/results/${name}-after.webp" alt="Después, resultado ${index+1} de ${escape(config.title)}" loading="lazy"></button><figcaption>Después</figcaption></figure></div>`).join('')}</div></section>`;
 }
@@ -336,7 +345,7 @@ function page(config){
   const recovery=groups.find(group=>/recuperación paso a paso/i.test(clean(group.title)));
   const questions=groups.find(group=>/preguntas frecuentes/i.test(clean(group.title)));
   const international=groups.find(group=>/pacientes internacionales/i.test(clean(group.title)));
-  const internationalPilot=international&&['lipo','ribs','mom'].includes(config.key)?internationalContent(international):null;
+  const internationalPilot=international&&['lipo','ribs','mom','aveli'].includes(config.key)?internationalContent(international):null;
   const canonical=`${base}${config.slug}`;
   const seoTitle=config.seoTitle ?? (config.slug==='calidad-textura-piel-bogota'?'Calidad y textura de la piel en Bogotá':config.title);
   const secondary=config.className==='secondary';
@@ -367,26 +376,27 @@ function page(config){
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${escape(seoTitle)} | Dr. Daniel Medina"><meta name="twitter:description" content="${escape(config.description)}"><meta name="twitter:image" content="${base}assets/doctor-surgery.jpg">
 <script type="application/ld+json">${JSON.stringify(schema)}</script>
 <link rel="stylesheet" href="assets/styles.css?v=20261207-1"><link rel="stylesheet" href="assets/final-pass.css?v=20261209-2"><link rel="stylesheet" href="assets/procedure-page.css?v=20261213-2">
+<link rel="stylesheet" href="assets/updates.css?v=1">
 </head>
 <body class="procedure-page procedure-${config.className||config.key}${pilot?' procedure-pilot':''}">
-<header class="site-header pp-header"><a class="brand" href="index.html"><img src="assets/logo-medina.svg" alt="Dr. Daniel Medina, Cirugía Plástica"></a><nav aria-label="Navegación del procedimiento"><a href="#procedimiento">Procedimiento</a>${recovery?'<a href="#recuperacion">Recuperación</a>':''}${config.gallery.length?'<a href="#resultados">Resultados</a>':''}${questions?'<a href="#faq">Preguntas</a>':''}</nav><div class="pp-tools"><button type="button" class="pp-lang notranslate" translate="no" aria-label="English">EN</button><a class="button button-small" href="https://wa.me/573171398481" target="_blank" rel="noopener">Agenda tu valoración</a></div></header>
+<header class="site-header pp-header"><a class="brand" href="index.html"><img src="assets/logo-medina.svg" alt="Dr. Daniel Medina, Cirugía Plástica"></a><nav aria-label="Navegación del procedimiento"><a href="#procedimiento">Procedimiento</a>${recovery?'<a href="#recuperacion">Recuperación</a>':''}${(config.gallery.length||config.result)?'<a href="#resultados">Resultados</a>':''}${questions?'<a href="#faq">Preguntas</a>':''}</nav><div class="pp-tools"><button type="button" class="pp-lang notranslate" translate="no" aria-label="English">EN</button><a class="button button-small" href="https://wa.me/573171398481" target="_blank" rel="noopener">Agenda tu valoración</a></div></header>
 <main>
 <section class="pp-hero"><span class="pp-shape pp-shape-ring" aria-hidden="true"></span><div class="pp-hero-copy"><p class="eyebrow">${escape(config.eyebrow)}</p><h1>${heroTitle(config)}</h1><p class="pp-accent">${escape(config.accent)}</p><p class="lead">${escape(config.intro)}</p><div class="pp-actions"><a class="button" href="https://wa.me/573171398481" target="_blank" rel="noopener">Agendar una valoración</a><a class="button button-ghost" href="#procedimiento">Conocer el procedimiento</a></div></div><figure><img src="${config.hero}" alt="Dr. Daniel Medina durante un procedimiento"><figcaption>Dr. Daniel Medina · Cirujano plástico</figcaption></figure></section>
-<section class="pp-trust" aria-label="Credenciales"><div><strong>Formación médica</strong><span>Pontificia Universidad Javeriana</span></div><div><strong>Especialización</strong><span>FUCS · Hospital de San José</span></div><div><strong>Formación complementaria</strong><span>Total Definer Fellowship</span></div></section>
+<section class="pp-trust" aria-label="Credenciales"><div><strong>Formación médica</strong><span>Pontificia Universidad Javeriana</span></div><div><strong>Especialización</strong><span>FUCS · Hospital de San José</span></div><div><strong>Formación complementaria</strong><span>Total Definer Fellowship</span></div>${config.key==='aveli'?'<div><strong>Miembro de número de la SCCP</strong><a href="index.html#doctor">Conoce al especialista</a></div>':''}</section>
 <section class="pp-section pp-intro" id="procedimiento"><div class="pp-heading"><p class="eyebrow">EL PROCEDIMIENTO</p><h2>${escape(clean(groups[0].title))}</h2>${treatmentAreas(config,groups[0])}</div><div class="pp-prose">${pilot?renderPilotCards(config,groups[0]):`${secondary?`<h3 class="pp-content-title">${escape(config.accent)}</h3>`:''}${renderBlocks(groups[0].blocks,{omit:secondary?[config.title,config.accent,config.intro]:[]})}`}</div></section>
-${general.slice(1).map((group,index)=>`<section class="pp-section pp-editorial ${index%2?'pp-soft':''}"><div class="pp-heading"><p class="eyebrow">${index?'SEGURIDAD Y CRITERIO':'PLANEACIÓN INDIVIDUAL'}</p><h2>${escape(clean(group.title))}</h2></div><div class="pp-prose">${['lipo','ribs','mom'].includes(config.key)&&/para quién/i.test(clean(group.title))?renderCandidateCards(group.blocks):config.key==='ribs'&&/^Riesgos/i.test(clean(group.title))?renderRiskMatrix(group.blocks):renderBlocks(group.blocks)}</div></section>`).join('')}
-${pilotPairs.length?`<section class="pp-section pp-quick"><div class="pp-heading"><p class="eyebrow">TU PROCEDIMIENTO EN DETALLE</p><h2>Datos clave</h2><p>Los tiempos y las indicaciones definitivas dependen de tu valoración médica y de tu evolución.</p></div>${renderPilotData(pilotPairs)}</section>`:''}
+${general.slice(1).map((group,index)=>`<section class="pp-section pp-editorial ${index%2?'pp-soft':''}"><div class="pp-heading"><p class="eyebrow">${index?'SEGURIDAD Y CRITERIO':'PLANEACIÓN INDIVIDUAL'}</p><h2>${escape(clean(group.title))}</h2></div><div class="pp-prose">${['lipo','ribs','mom','aveli'].includes(config.key)&&/para quién/i.test(clean(group.title))?renderCandidateCards(group.blocks,config.key):config.key==='ribs'&&/^Riesgos/i.test(clean(group.title))?renderRiskMatrix(group.blocks):renderBlocks(group.blocks)}</div></section>`).join('')}
+${pilotPairs.length?`<section class="pp-section pp-quick"><div class="pp-heading"><p class="eyebrow">TU PROCEDIMIENTO EN DETALLE</p><h2>Datos clave</h2><p>${escape(config.quick||'Los tiempos y las indicaciones definitivas dependen de tu valoración médica y de tu evolución.')}</p></div>${renderPilotData(pilotPairs)}</section>`:''}
 ${recovery?`<section class="pp-section pp-recovery" id="recuperacion"><div class="pp-heading"><p class="eyebrow">RECUPERACIÓN</p><h2>${escape(clean(recovery.title))}</h2></div><div class="pp-prose pp-timeline">${pilot?renderPilotTimeline(recovery.blocks):renderBlocks(recovery.blocks)}</div></section>`:''}
 ${international?`<section class="pp-section pp-international"><div class="pp-heading"><p class="eyebrow">PACIENTES DE FUERA DE BOGOTÁ</p><h2>${escape(internationalPilot?.title||clean(international.title))}</h2></div><div class="pp-prose">${internationalPilot?internationalPilot.html:renderBlocks(international.blocks)}</div></section>`:''}
 ${gallery(config)}
 ${questions?`<section class="pp-section pp-faq" id="faq"><div class="pp-heading"><p class="eyebrow">PREGUNTAS FRECUENTES</p><h2>Resolvemos tus dudas</h2></div><div class="pp-accordion">${renderBlocks(questions.blocks,{faq:true})}</div></section>`:''}
-<section class="pp-cta"><p class="eyebrow">AGENDA TU VALORACIÓN</p><h2>Hablemos de tu plan.</h2><p>La información de esta página es educativa y no sustituye una valoración médica individual.</p><a class="button pp-whatsapp-button" href="https://wa.me/573171398481" target="_blank" rel="noopener" aria-label="Conversar por WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.05 3A12.85 12.85 0 0 0 5 22.4L3.2 29l6.76-1.77A12.94 12.94 0 1 0 16.05 3Zm0 23.64a10.68 10.68 0 0 1-5.44-1.49l-.39-.23-4.01 1.05 1.07-3.9-.25-.4a10.72 10.72 0 1 1 9.02 4.97Zm5.88-8.02c-.32-.16-1.9-.94-2.2-1.05-.29-.11-.5-.16-.71.16-.22.32-.83 1.05-1.02 1.26-.19.22-.38.24-.7.08-.33-.16-1.37-.5-2.61-1.61a9.82 9.82 0 0 1-1.81-2.25c-.19-.32-.02-.5.14-.66.14-.14.32-.38.48-.57.16-.19.22-.32.32-.54.11-.21.06-.4-.02-.56-.08-.16-.72-1.73-.99-2.37-.26-.63-.53-.54-.72-.55h-.62c-.22 0-.57.08-.86.4-.3.33-1.13 1.11-1.13 2.7 0 1.6 1.16 3.14 1.32 3.36.16.21 2.28 3.48 5.53 4.88.77.33 1.37.53 1.84.68.78.25 1.48.21 2.04.13.62-.09 1.91-.78 2.18-1.54.27-.75.27-1.4.19-1.53-.08-.14-.3-.22-.62-.38Z"/></svg><span><strong>Conversemos por WhatsApp</strong><small>Respuesta directa para agendar tu valoración</small></span><span class="pp-whatsapp-arrow">→</span></a></section>
+<section class="pp-cta"><p class="eyebrow">AGENDA TU VALORACIÓN</p><h2>${escape(config.cta||'Hablemos de tu plan.')}</h2>${config.lead?`<p>${escape(config.lead)}</p>`:''}<p>La información de esta página es educativa y no sustituye una valoración médica individual.</p><a class="button pp-whatsapp-button" href="https://wa.me/573171398481" target="_blank" rel="noopener" aria-label="Conversar por WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.05 3A12.85 12.85 0 0 0 5 22.4L3.2 29l6.76-1.77A12.94 12.94 0 1 0 16.05 3Zm0 23.64a10.68 10.68 0 0 1-5.44-1.49l-.39-.23-4.01 1.05 1.07-3.9-.25-.4a10.72 10.72 0 1 1 9.02 4.97Zm5.88-8.02c-.32-.16-1.9-.94-2.2-1.05-.29-.11-.5-.16-.71.16-.22.32-.83 1.05-1.02 1.26-.19.22-.38.24-.7.08-.33-.16-1.37-.5-2.61-1.61a9.82 9.82 0 0 1-1.81-2.25c-.19-.32-.02-.5.14-.66.14-.14.32-.38.48-.57.16-.19.22-.32.32-.54.11-.21.06-.4-.02-.56-.08-.16-.72-1.73-.99-2.37-.26-.63-.53-.54-.72-.55h-.62c-.22 0-.57.08-.86.4-.3.33-1.13 1.11-1.13 2.7 0 1.6 1.16 3.14 1.32 3.36.16.21 2.28 3.48 5.53 4.88.77.33 1.37.53 1.84.68.78.25 1.48.21 2.04.13.62-.09 1.91-.78 2.18-1.54.27-.75.27-1.4.19-1.53-.08-.14-.3-.22-.62-.38Z"/></svg><span><strong>Conversemos por WhatsApp</strong><small>Respuesta directa para agendar tu valoración</small></span><span class="pp-whatsapp-arrow">→</span></a></section>
 </main>
-<footer class="pp-footer-main"><a href="index.html"><img src="assets/logo-medina.svg" alt="Dr. Daniel Medina"></a><div><p>Torre Platino · Carrera 19 # 95-31 · Consultorio 606 · Bogotá</p><a class="map-card footer-map" target="_blank" rel="noopener" href="https://www.google.com/maps/place/Daniel+Medina+-+Cirug%C3%ADa+Pl%C3%A1stica/@4.712019,-74.0346243,17z/data=!3m1!4b1!4m6!3m5!1s0x8e3f854c8ba809a9:0x9268678978ee21bb!8m2!3d4.712019!4d-74.032044!16s%2Fg%2F11nqy4nzf3?entry=ttu" aria-label="Abrir Daniel Medina - Cirugía Plástica en Google Maps"><iframe title="Ubicación de Daniel Medina - Cirugía Plástica" src="https://www.google.com/maps?q=4.712019,-74.032044&amp;z=17&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" tabindex="-1"></iframe></a><div class="site-footer-links"><a href="mailto:dmnplasticsurgery@gmail.com">dmnplasticsurgery@gmail.com</a><a target="_blank" rel="noopener" href="https://www.instagram.com/dr.danielmedinan/">Instagram</a><a target="_blank" rel="noopener" href="https://g.page/r/Cbsh7niJZ2iSEBM/review">Google</a></div></div><p>Registro médico 1018470985<br>© 2026</p></footer>
+<footer class="pp-footer-main"><a href="index.html"><img src="assets/logo-medina.svg" alt="Dr. Daniel Medina"></a><div><p>Torre Platino · Carrera 19 # 95-31 · Consultorio 606 · Bogotá</p><a class="map-card footer-map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Torre+Platino+Carrera+19+%2395-31+Bogot%C3%A1+Colombia" aria-label="Abrir Daniel Medina - Cirugía Plástica en Google Maps"><iframe title="Ubicación de Daniel Medina - Cirugía Plástica" src="https://www.google.com/maps?q=Torre+Platino+Carrera+19+%2395-31+Bogot%C3%A1+Colombia&amp;z=17&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" tabindex="-1"></iframe></a><div class="site-footer-links"><a href="politica-de-privacidad.html" data-es="Política de privacidad" data-en="Privacy policy">Política de privacidad</a><a href="mailto:dmnplasticsurgery@gmail.com">dmnplasticsurgery@gmail.com</a><a target="_blank" rel="noopener" href="https://www.instagram.com/dr.danielmedinan/">Instagram</a><a target="_blank" rel="noopener" href="https://g.page/r/Cbsh7niJZ2iSEBM/review">Google</a></div></div><p>Registro médico 1018470985<br>© 2026</p></footer>
 <a class="whatsapp" href="https://wa.me/573171398481" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">WhatsApp</a>
 <dialog class="pp-lightbox" aria-label="Imagen ampliada"><button class="pp-lightbox-close" type="button" aria-label="Cerrar imagen">×</button><img src="" alt=""></dialog>
-<script src="assets/procedure-en.js?v=20261212-3"></script>
-<script src="assets/procedure-page.js?v=20261213-2"></script>
+<script src="assets/procedure-en.js?v=20261215-1"></script>
+<script src="assets/procedure-page.js?v=20261215-1"></script>
 <script src="assets/heading-motion.js"></script>
 </body></html>`;
 }
@@ -395,9 +405,10 @@ for(const config of configs)await writeFile(new URL(`${config.slug}.html`,dist),
 const sitemap=`<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>${base}</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>${base}politica-de-privacidad</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>${base}trayectoria</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>${base}otros-procedimientos</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-${configs.map(config=>`  <url><loc>${base}${config.slug}</loc><changefreq>monthly</changefreq><priority>${['lipo','ribs','mom'].includes(config.key)?'0.9':'0.8'}</priority></url>`).join('\n')}
+${configs.map(config=>`  <url><loc>${base}${config.slug}</loc><changefreq>monthly</changefreq><priority>${['lipo','ribs','mom','aveli'].includes(config.key)?'0.9':'0.8'}</priority></url>`).join('\n')}
 </urlset>
 `;
 await writeFile(new URL('sitemap.xml',dist),sitemap);
