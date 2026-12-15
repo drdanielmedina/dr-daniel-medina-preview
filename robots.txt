@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://manumanuel-max.github.io/dr-daniel-medina-preview/sitemap.xml
+Sitemap: https://www.drdanielmedina.com/sitemap.xml

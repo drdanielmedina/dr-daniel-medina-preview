@@ -36,5 +36,5 @@ document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>go(current+
 document.onkeydown=e=>{if(!modal.open&&['ArrowRight','ArrowLeft'].includes(e.key))go(current+(e.key==='ArrowRight'?1:-1))};
 let x,y;main.ontouchstart=e=>{x=e.touches[0].clientX;y=e.touches[0].clientY};main.ontouchend=e=>{const dx=x-e.changedTouches[0].clientX;if(Math.abs(dx)>Math.max(50,Math.abs(y-e.changedTouches[0].clientY)))go(current+Math.sign(dx))};
 const first=Number(location.hash.slice(1));
-go(location.hash && Number.isInteger(first) && first>=0 && first<items.length?first:2,false);
+go(location.hash && Number.isInteger(first) && first>=0 && first<items.length?first:0,false);
 if(location.hash && innerWidth<=850)requestAnimationFrame(()=>main.children[current].scrollIntoView({block:'nearest'}));

@@ -309,7 +309,7 @@ setReviewState(0,false);startReviewTimer();
 
 // FAQ behaves as a true accordion; mobile starts fully collapsed for scanning.
 const faqItems=[...document.querySelectorAll('.accordion details')];
-if(matchMedia('(max-width: 600px)').matches)faqItems.forEach(item=>item.open=false);
+faqItems.forEach(item=>item.open=false);
 faqItems.forEach(item=>item.addEventListener('toggle',()=>{
   if(!item.open)return;
   faqItems.forEach(other=>{if(other!==item)other.open=false});
